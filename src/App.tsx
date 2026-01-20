@@ -20,6 +20,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/auth" element={<Auth />} />
+            <Route path="/Index" element={<Index />} />
             <Route path="/" element={
               <ProtectedRoute>
                 <Index />

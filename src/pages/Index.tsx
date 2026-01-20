@@ -29,6 +29,7 @@ const Index = () => {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">Urban Jungle</h1>
+            <img src="/logo.png" alt="Urban Jungle Logo" className="h-8 w-8" />
             <p className="text-sm text-muted-foreground">Welcome back, {profile.full_name || user?.email}</p>
           </div>
           
@@ -100,7 +101,7 @@ const Index = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <ShoppingCart className="h-5 w-5" />
-                    Browse Products
+                    Browse Products!!
                   </CardTitle>
                   <CardDescription>
                     Discover amazing products from our providers
