@@ -4,12 +4,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import RoleSwitcher from '@/components/RoleSwitcher';
 import { LogOut, Settings, Package, ShoppingCart } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Index = () => {
   const { user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
 
   const handleSignOut = async () => {
     await signOut();
+    navigate('/');
   };
 
   if (!profile) {
@@ -32,7 +35,7 @@ const Index = () => {
             <img src="/logo.png" alt="Urban Jungle Logo" className="h-8 w-8" />
             <p className="text-sm text-muted-foreground">Welcome back, {profile.full_name || user?.email}</p>
           </div>
-          
+
           <div className="flex items-center gap-4">
             <RoleSwitcher />
             <Button variant="outline" size="sm" onClick={handleSignOut}>
@@ -63,6 +66,7 @@ const Index = () => {
                   <Button className="w-full">View Products</Button>
                 </CardContent>
               </Card>
+
 
               <Card>
                 <CardHeader>
@@ -153,7 +157,7 @@ const Index = () => {
                 {profile.active_role === 'product_provider' ? 'Provider Dashboard' : 'User Dashboard'}
               </CardTitle>
               <CardDescription>
-                {profile.active_role === 'product_provider' 
+                {profile.active_role === 'product_provider'
                   ? 'Complete separate functionality for managing your business'
                   : 'Complete separate functionality for shopping and managing orders'
                 }
@@ -161,7 +165,7 @@ const Index = () => {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                This is where role-specific functionality would be implemented. 
+                This is where role-specific functionality would be implemented.
                 Each role has completely separate features and interfaces.
               </p>
             </CardContent>
